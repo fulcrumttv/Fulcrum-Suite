@@ -1,6 +1,43 @@
 # Changelog
 
-All notable changes to Fulcrum Suite will be documented in this file.
+All notable changes to Fulcrum Suite are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Each release lists the plugin and overlay versions it ships with. Download every
+release from the [Releases page](https://github.com/fulcrumttv/Fulcrum-Suite/releases).
+
+## [v1.0.0-beta.5] - 2026-12-30
+
+### Added
+
+- Strategy Engineer: on the grid, before the green flag, NEXT STOP ADD shows whether the fuel loaded reaches the finish. The plugin reads the scheduled race length (laps or time, whichever ends first), adds the distance to the start line and one formation lap for rolling starts, and recalculates until the green flag.
+- Strategy Engineer: practice and qualifying show the fuel needed to reach the end of the session (information only, no pit window or stop plan).
+
+### Changed
+
+- Pit Assistant: the pit-approach warning now appears at any speed, so fast pit entries such as Daytona show it well before the pit lane.
+- DigiFlags: the ENGAGE LIMITER animation uses the same filters as Pit Assistant.
+- Fulcrum Plugin and Fulcrum Core now share the same version number.
+
+### Fixed
+
+- Strategy Engineer: NEXT STOP ADD and the pit-window laps no longer appear and disappear. Two fuel calculators were writing the same values with different rules.
+- Strategy Engineer: a clock that ran out in the previous session no longer affects the next one.
+- DigiFlags: ENGAGE LIMITER no longer flashes on track because of short or impossible pit-road or pit-approach signals.
+- Systems: P2P treats Offline Testing sessions as practice.
+
+### Updated
+
+- Fulcrum Plugin: v4.1.58
+- Fulcrum Core: v4.1.58
+- Fulcrum Pit Assistant: v0.2.9
+- Fulcrum DigiFlags: v0.3.2
+- Fulcrum Systems: v0.4.1
+
+### Unchanged
+
+Conditions v0.4.18, Delta v0.9.2, Radar v0.9.2, Rejoin Spotter v0.2.1, Relatives v6.9.1, Sectors Pop-Up v0.4.0, Sectors Table v0.6.0, Strategy Engineer v4.3.1 and Wind v0.1.11. All 12 overlays are included in the package.
+
 
 ## [v1.0.0-beta.4] - 2026-12-27
 
@@ -29,7 +66,7 @@ All notable changes to Fulcrum Suite will be documented in this file.
 
 ### Updated
 
-- Fulcrum Plugin: 4.1.57 patched build (file version unchanged)
+- Fulcrum Plugin: 4.1.57 patched build (file versions still 4.1.57.0 / Core 4.1.42.0)
 - Fulcrum Relatives: v6.9.1
 - Fulcrum Pit Assistant: v0.2.8
 - Fulcrum Strategy Engineer: v4.3.1
@@ -44,6 +81,42 @@ All notable changes to Fulcrum Suite will be documented in this file.
 ### Unchanged
 
 Conditions v0.4.18 and Wind v0.1.11.
+
+
+## [v1.0.0-beta.3] - 2026-09-10
+
+### Changed
+
+- Relatives: revised GAP handling, class-position tracking through pits, tow, garage and cautions, and lapping highlights.
+- Relatives: positions gained/lost supports offline AI sessions and can recover the original class starting reference after a SimHub restart when iRacing provides historical grid data.
+- Radar: improved side detection, car silhouettes and parallel-car tracking.
+- Pit Assistant: visibility limited to valid pit-entry and pit-lane contexts.
+- DigiFlags: synchronized triple flash across both panels. A short press completes one cycle; holding repeats the pattern.
+- Documentation: updated installation instructions, component versions and known limitations in English and Spanish.
+
+### Updated
+
+- Fulcrum Plugin: v4.1.57
+- Fulcrum Core: v4.1.42
+- Fulcrum Delta: v0.8.6.2
+- Fulcrum DigiFlags: v0.2.5.8
+- Fulcrum Pit Assistant: v0.1.33
+- Fulcrum Radar: v0.8.2
+- Fulcrum Rejoin Spotter: v0.1.12
+- Fulcrum Relatives: v6.6.98
+- Fulcrum Sectors Pop-Up: v0.3.2
+- Fulcrum Sectors Table: v0.5.4
+- Fulcrum Strategy Engineer: v4.1.1
+- Fulcrum Systems: v0.3.0
+
+### Unchanged
+
+Conditions v0.4.18 and Wind v0.1.11.
+
+### Known limitations
+
+- Endurance STINT: joining an ongoing session late may display the session lap until a reliable new stint reference becomes available.
+- Starting-position recovery depends on the historical data provided by iRacing. When that data is unavailable, positions gained/lost uses a provisional reference.
 
 
 ## [v1.0.0-beta.2] - 2026-08-30
@@ -100,3 +173,9 @@ All other overlays remain unchanged from v1.0.0-beta.1.
 This is the first public beta release.
 
 Feedback, bug reports and compatibility reports are welcome through GitHub Issues.
+
+[v1.0.0-beta.5]: https://github.com/fulcrumttv/Fulcrum-Suite/releases/tag/v1.0.0-beta.5
+[v1.0.0-beta.4]: https://github.com/fulcrumttv/Fulcrum-Suite/releases/tag/v1.0.0-beta.4
+[v1.0.0-beta.3]: https://github.com/fulcrumttv/Fulcrum-Suite/releases/tag/v1.0.0-beta.3
+[v1.0.0-beta.2]: https://github.com/fulcrumttv/Fulcrum-Suite/releases/tag/v1.0.0-beta.2
+[v1.0.0-beta.1]: https://github.com/fulcrumttv/Fulcrum-Suite/releases/tag/v1.0.0-beta.1
